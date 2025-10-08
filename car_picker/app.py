@@ -55,7 +55,7 @@ def parse_filename(path: Path) -> Optional[Tuple[str, str, str]]:
 def load_dataset(image_root: Path = DATA_ROOT) -> CarDataset:
     if not image_root.exists():
         raise FileNotFoundError(
-            f"Data directory {image_root} is missing. Run setup_dataset.py first."
+            f"Data directory {image_root} is missing. Copy the dataset into this folder first."
         )
 
     label_to_images: Dict[str, List[Path]] = {}
@@ -219,8 +219,8 @@ def build_app():
         if dataset is None:
             gr.Markdown(
                 f"**Failed to load the dataset.**\n\nError message: `{dataset_error}`\n\n"
-                "1. Configure Kaggle API credentials (`~/.kaggle/kaggle.json`).\n"
-                "2. Run `python setup_dataset.py` to download and extract the data.\n"
+                "1. Download the scraped car image dataset referenced in the README.\n"
+                "2. Extract it so the images live under `car_picker/data/`.\n"
                 "3. Launch the app again afterwards."
             )
             return demo
